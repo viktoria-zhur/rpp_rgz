@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Добавление операции</h2>
+{% if error %}
+    <div class="error">{{ error }}</div>
+{% endif %}
+<form method="post">
+    <label>Тип операции:</label><br>
+    <select name="type_operation" id="type_op" required>
+        <option value="income">Доход</option>
+        <option value="expense">Расход</option>
+    </select><br><br>
+    
+    <label>Сумма (руб):</label><br>
+    <input type="number" step="0.01" name="sum" required><br><br>
+    
+    <label>Дата:</label><br>
+    <input type="date" name="date" required><br><br>
+    
+    <label>Способ оплаты:</label><br>
+    <select name="payment_method" id="payment_method">
+        <option value="">-- не выбран --</option>
+        <option value="CASH">Наличные</option>
+        <option value="CARD">Карта</option>
+    </select><br><br>
+    
+    <input type="submit" value="Сохранить операцию">
+</form>
+
+<script>
+    const typeSelect = document.getElementById('type_op');
+    const paymentSelect = document.getElementById('payment_method');
+    
+    function togglePayment() {
+        if (typeSelect.value === 'income') {
+            paymentSelect.disabled = true;
+            paymentSelect.value = '';
+        } else {
+            paymentSelect.disabled = false;
+        }
+    }
+    
+    typeSelect.addEventListener('change', togglePayment);
+    togglePayment(); // вызов при загрузке страницы
+</script>
+{% endblock %}

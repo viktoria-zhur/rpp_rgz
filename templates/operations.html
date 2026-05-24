@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Список операций</h2>
+
+<div class="currency-links">
+    <strong>Валюта:</strong>
+    <a href="?currency=RUB">🇷🇺 RUB</a>
+    <a href="?currency=USD">🇺🇸 USD</a>
+    <a href="?currency=EUR">🇪🇺 EUR</a>
+</div>
+
+{% if operations %}
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Тип</th>
+                <th>Сумма ({{ currency }})</th>
+                <th>Способ оплаты</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for op in operations %}
+            <tr>
+                <td>{{ op.date.strftime('%d.%m.%Y') }}</td>
+                <td>{{ '💰 Доход' if op.type_operation == 'income' else '💸 Расход' }}</td>
+                <td>{{ "%.2f"|format(op.converted_sum) }}</td>
+                <td>
+                    {% if op.type_operation == 'expense' %}
+                        {% if op.payment_method == 'CASH' %}
+                            💵 Наличные
+                        {% elif op.payment_method == 'CARD' %}
+                            💳 Карта
+                        {% else %}
+                            — (не указан)
+                        {% endif %}
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>У вас пока нет операций. <a href="/add_operation">Добавить первую операцию</a></p>
+{% endif %}
+{% endblock %}
